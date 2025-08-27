@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Simple weather app using OpenWeatherMap API" />
+</head>
+<body>
+  <!--
+    Weather App UI
+    - Header: Title and unit toggle buttons (°C/°F)
+    - Search: City input with autocomplete suggestions, submit and "Use my location" buttons
+    - Message: User feedback area (errors, info)
+    - Result: Current weather card
+    - Forecast: 5-day forecast grid
+  -->
+  <main class="app">
+    <section class="card">
+      <header class="app__header">
+        <h1 class="app__title">Weather</h1>
+        <!--
+          Unit Toggle Buttons
+          - #unit-c: Switch to metric units (Celsius, mm, m/s). aria-pressed reflects active state.
+          - #unit-f: Switch to imperial units (Fahrenheit, inches, mph). aria-pressed reflects active state.
+        -->
+        <div class="unit-toggle" role="group" aria-label="Units">
+          <button type="button" id="unit-c" data-unit="metric" class="unit-btn" aria-pressed="true">°C</button>
+          <button type="button" id="unit-f" data-unit="imperial" class="unit-btn" aria-pressed="false">°F</button>
+        </div>
+      </header>
+
+      <!--
+        Search Form
+        - #city-input: Text input for city names. Shows autocomplete suggestions below.
+        - #submit-btn: Submits the form to fetch weather for the typed city.
+        - #loc-btn: Uses browser geolocation to fetch weather for the current location.
+        - #suggestions: ARIA listbox that presents up to 5 geocoding suggestions.
+      -->
+      <form id="search-form" class="search" autocomplete="off">
+        <label class="visually-hidden" for="city-input">City</label>
+        <div class="search__input-wrap">
+          <input
+            id="city-input"
+            type="text"
+            name="q"
+            inputmode="text"
+            placeholder="Enter a city (e.g., London)"
+            aria-label="City name"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-owns="suggestions"
+            required
+          />
+          <div id="suggestions" class="suggestions hidden" role="listbox" aria-label="City suggestions"></div>
+        </div>
+        <div class="search__actions">
+          <button id="submit-btn" type="submit" class="btn">Submit</button>
+          <button id="loc-btn" type="button" class="btn btn--ghost">Use my location</button>
+        </div>
+      </form>
+
+      <!--
+        #message: Area for user-facing messages (errors, info). Announced via aria-live.
+      -->
+      <div id="message" role="status" aria-live="polite" class="message hidden"></div>
+
+      <!--
+        Current Weather Result
+        - #location: City name + country code
+        - #description: Human-friendly weather description
+        - #icon: Weather icon from OpenWeatherMap
+        - #temp (+ #temp-unit): Current temperature and unit
+        - #precip (+ #precip-unit): Precipitation in last hour
+        - #humidity: Humidity percentage
+        - #wind (+ #wind-unit): Wind speed and unit
+      -->
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="result__header">
+          <div>
+            <h2 id="location" class="result__location"></h2>
+            <p id="description" class="result__description"></p>
+          </div>
+          <img id="icon" class="result__icon" alt="Weather icon" />
+        </div>
+        <div class="result__body">
+          <p class="temp"><span id="temp">--</span><span id="temp-unit">°C</span></p>
+          <div class="meta">
+            <p>Precipitation (last hour): <span id="precip">--</span> <span id="precip-unit">mm</span></p>
+            <p>Humidity: <span id="humidity">--</span>%</p>
+            <p>Wind: <span id="wind">--</span> <span id="wind-unit">m/s</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        5-day Forecast Grid
+        - #forecast-grid: Populated with forecast items (date, icon, min–max temp)
+      -->
+      <section id="forecast" class="forecast hidden" aria-live="polite">
+        <h3 class="forecast__title">5-day forecast</h3>
+        <div id="forecast-grid" class="forecast__grid"></div>
+      </section>
+
+    </section>
+  </main>
+
+  <!--
+    Scripts
+    - config.js: Optionally sets WEATHER_APP_CONFIG with apiKey and apiBase.
+    - script.js: Main application logic and event handlers.
+  -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
